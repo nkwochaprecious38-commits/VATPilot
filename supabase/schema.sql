@@ -82,3 +82,11 @@ create table if not exists public.contact_messages (
 );
 alter table public.contact_messages enable row level security;
 create policy "anyone can submit contact" on public.contact_messages for insert to anon, authenticated with check (char_length(message) between 5 and 5000);
+
+-- Table privileges (needed on projects where default grants are disabled). RLS policies above still restrict rows.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.profiles, public.sales_records, public.registrations, public.filings, public.calculations to authenticated;
+grant select on public.subscriptions to authenticated;
+grant select, insert on public.usage_events to authenticated;
+grant insert on public.contact_messages to anon, authenticated;
+grant all on all tables in schema public to service_role;
